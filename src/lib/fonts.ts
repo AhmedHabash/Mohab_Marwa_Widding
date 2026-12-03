@@ -1,20 +1,19 @@
-import { Amiri, Cormorant_Garamond, Scheherazade_New } from "next/font/google";
+import { Cormorant_Garamond, El_Messiri } from "next/font/google";
 
-// Display font: classic Naskh (Scheherazade New).
+// Display font: El Messiri.
 // Used for the couple's names and the main decorative headings.
-// Only the bold weight is loaded, so every use of this font looks the same.
-export const fontDisplay = Scheherazade_New({
+export const fontDisplay = El_Messiri({
   subsets: ["arabic", "latin"],
-  weight: ["700"],
+  weight: ["400", "500", "600", "700"],
   variable: "--font-display",
   display: "swap",
 });
 
-// Body font: classic, editorial Arabic (Naskh style).
+// Body font: El Messiri.
 // Used for invitation paragraphs and general text.
-export const fontBody = Amiri({
+export const fontBody = El_Messiri({
   subsets: ["arabic", "latin"],
-  weight: ["400", "700"],
+  weight: ["400", "500", "600", "700"],
   variable: "--font-body",
   display: "swap",
 });
