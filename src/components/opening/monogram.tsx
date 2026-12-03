@@ -12,7 +12,19 @@ type MonogramProps = {
 
 const EASE = [0.22, 1, 0.36, 1] as const;
 
-// The couple's monogram: إ & م inside a fine double ring.
+// Positions were measured on the real glyphs (Scheherazade New bold for the
+// letters, Cormorant for the ampersand), so the ink of the ampersand sits
+// exactly on the center line, with equal gaps to both letters.
+// Note: these numbers are tuned for the letter "م" twice.
+const LETTER_SIZE = 80;
+const LETTER_Y = 116;
+const GROOM_X = 131.67; // right letter (RTL: the groom is first)
+const BRIDE_X = 67.67; // left letter
+const AMP_SIZE = 30;
+const AMP_X = 99;
+const AMP_Y = 110.5;
+
+// The couple's monogram: two initials inside a fine double ring.
 // The size is controlled by the parent, e.g. className="w-40".
 export function Monogram({
   className,
@@ -87,10 +99,11 @@ export function Monogram({
       {/* Letters. In RTL the groom's initial sits on the right. */}
       <motion.g {...fadeIn(0.6)}>
         <text
-          x="142"
-          y="120"
+          x={GROOM_X}
+          y={LETTER_Y}
           textAnchor="middle"
-          fontSize="76"
+          fontSize={LETTER_SIZE}
+          fontWeight={700}
           className={letterFill}
           style={{ fontFamily: "var(--font-display), serif" }}
         >
@@ -98,10 +111,11 @@ export function Monogram({
         </text>
 
         <text
-          x="68"
-          y="120"
+          x={BRIDE_X}
+          y={LETTER_Y}
           textAnchor="middle"
-          fontSize="76"
+          fontSize={LETTER_SIZE}
+          fontWeight={700}
           className={letterFill}
           style={{ fontFamily: "var(--font-display), serif" }}
         >
@@ -109,12 +123,13 @@ export function Monogram({
         </text>
       </motion.g>
 
-      {/* Ampersand between the two letters */}
+      {/* Ampersand: exactly on the center line, between the two letters */}
       <motion.text
-        x="112"
-        y="122"
+        x={AMP_X}
+        y={AMP_Y}
         textAnchor="middle"
-        fontSize="30"
+        fontSize={AMP_SIZE}
+        fontWeight={400}
         className="fill-gold"
         style={{ fontFamily: "var(--font-latin), serif" }}
         {...fadeIn(1)}

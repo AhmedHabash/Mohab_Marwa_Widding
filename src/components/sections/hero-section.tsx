@@ -1,7 +1,7 @@
 "use client";
 
 import { motion, useReducedMotion, type Variants } from "framer-motion";
-import { CalendarDays, ChevronDown, MapPin } from "lucide-react";
+import { CalendarDays, MapPin } from "lucide-react";
 import { weddingConfig } from "@/config/wedding";
 import { FloatingParticles } from "@/components/features/floating-particles";
 import { Monogram } from "@/components/opening/monogram";
@@ -46,7 +46,10 @@ export function HeroSection({ ready = true }: HeroSectionProps) {
   return (
     <section
       id="top"
-      className="relative isolate flex min-h-dvh flex-col items-center justify-center overflow-hidden bg-ivory px-6 py-24 text-center"
+      // The hero is a little shorter than the screen on purpose, so the top of
+      // the next (dark) section peeks in at the bottom. That strip tells the
+      // guest right away that the page continues below.
+      className="relative isolate flex min-h-[calc(100dvh-6rem)] flex-col items-center justify-center overflow-hidden bg-ivory px-6 py-12 text-center sm:py-20"
     >
       {/* Soft glow behind the names */}
       <div
@@ -69,34 +72,58 @@ export function HeroSection({ ready = true }: HeroSectionProps) {
         className="relative z-10 flex w-full max-w-3xl flex-col items-center"
       >
         {/* The monogram draws itself only once the section is active */}
-        <motion.div variants={itemVariants} className="size-32 sm:size-40">
+        <motion.div variants={itemVariants} className="size-28 sm:size-40">
           {isActive && <Monogram className="w-full" />}
         </motion.div>
 
         <motion.p
           variants={itemVariants}
-          className="mt-6 font-text text-lg text-sage-deep sm:text-xl"
+          className="mt-5 font-text text-lg text-sage-deep sm:mt-6 sm:text-xl"
         >
           {EYEBROW}
         </motion.p>
 
-        <motion.h1
+        {/* The names, with the round map button beside them (on the left
+            side of the screen). The button is only shown if there is a map link. */}
+        <motion.div
           variants={itemVariants}
-          className="mt-4 font-script leading-[1.3] text-burgundy"
+          className="relative mt-3 w-full sm:mt-4"
         >
-          <span className="block text-6xl sm:text-7xl md:text-8xl">
-            {groom.nameAr}
-          </span>
-          <span className="block font-roman text-4xl text-gold sm:text-5xl">
-            &amp;
-          </span>
-          <span className="block text-6xl sm:text-7xl md:text-8xl">
-            {bride.nameAr}
-          </span>
-        </motion.h1>
+          <h1 className="font-script leading-[1.3] text-burgundy">
+            <span className="block text-6xl sm:text-7xl md:text-8xl">
+              {groom.nameAr}
+            </span>
+            <span className="block font-roman text-4xl text-gold sm:text-5xl">
+              &amp;
+            </span>
+            <span className="block text-6xl sm:text-7xl md:text-8xl">
+              {bride.nameAr}
+            </span>
+          </h1>
+
+          {venue.mapsUrl && (
+            <a
+              href={venue.mapsUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={`افتح موقع ${venue.nameAr} على الخريطة`}
+              className="group absolute left-0 top-1/2 flex size-14 -translate-y-1/2 flex-col items-center justify-center rounded-full border border-gold bg-ivory/90 text-burgundy shadow-sm ring-1 ring-gold/50 ring-offset-[3px] ring-offset-ivory transition-colors hover:bg-rose-soft sm:left-2 sm:size-[4.5rem]"
+            >
+              <MapPin
+                size={22}
+                strokeWidth={1.5}
+                className="text-burgundy"
+                aria-hidden="true"
+              />
+              <span className="mt-0.5 font-text text-[0.8rem] leading-none sm:text-sm">
+                الموقع
+              </span>
+            </a>
+          )}
+        </motion.div>
 
         <motion.div variants={itemVariants} className="w-full">
-          <OrnamentDivider className="my-6" />
+          <OrnamentDivider className="my-5 sm:my-6" />
         </motion.div>
 
         <motion.p
@@ -108,7 +135,7 @@ export function HeroSection({ ready = true }: HeroSectionProps) {
 
         <motion.div
           variants={itemVariants}
-          className="mt-10 flex flex-col items-center gap-3"
+          className="mt-7 flex flex-col items-center gap-2.5 sm:mt-10 sm:gap-3"
         >
           <p className="flex items-center gap-2.5 font-text text-xl text-burgundy sm:text-2xl">
             <CalendarDays
@@ -141,22 +168,6 @@ export function HeroSection({ ready = true }: HeroSectionProps) {
           </p>
         </motion.div>
       </motion.div>
-
-      {/* Scroll cue: links to the countdown section */}
-      <motion.a
-        href="#countdown"
-        aria-label="انتقل إلى الأسفل"
-        initial={{ opacity: 0 }}
-        animate={{ opacity: isActive ? 1 : 0 }}
-        transition={{ duration: 0.8, delay: isActive ? 2.2 : 0 }}
-        className="absolute bottom-6 left-1/2 z-10 -translate-x-1/2 text-gold"
-      >
-        <ChevronDown
-          size={28}
-          strokeWidth={1.4}
-          className="motion-safe:animate-bounce"
-        />
-      </motion.a>
     </section>
   );
 }

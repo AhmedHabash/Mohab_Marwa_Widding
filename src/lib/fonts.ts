@@ -1,10 +1,11 @@
-import { Amiri, Aref_Ruqaa, Cormorant_Garamond } from "next/font/google";
+import { Amiri, Cormorant_Garamond, Scheherazade_New } from "next/font/google";
 
-// Display font: calligraphic Arabic (Ruqaa style).
+// Display font: classic Naskh (Scheherazade New).
 // Used for the couple's names and the main decorative headings.
-export const fontDisplay = Aref_Ruqaa({
+// Only the bold weight is loaded, so every use of this font looks the same.
+export const fontDisplay = Scheherazade_New({
   subsets: ["arabic", "latin"],
-  weight: ["400", "700"],
+  weight: ["700"],
   variable: "--font-display",
   display: "swap",
 });
